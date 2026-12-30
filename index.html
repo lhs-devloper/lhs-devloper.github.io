@@ -6,9 +6,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Developer</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="./css/page-transition.css">
+    <link rel="stylesheet" href="./css/home.css">
 </head>
 
 <body>
@@ -16,15 +19,10 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="#hero" class="nav-logo">
-                LHS <span class="logo-sub">&copy; 2026</span>
+                LHS <span class="logo-sub">&copy; <span data-year>2026</span></span>
             </a>
-            <button class="nav-toggle" aria-label="메뉴 열기">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
             <ul class="nav-menu">
-                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li class="nav-home"><a href="#hero" class="nav-link">Home</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -37,79 +35,82 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="hero" class="hero modern-hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <p class="hero-greeting">Hi, I'm Hyeonseo Lee</p>
-                <h1 class="hero-name display-title">
-                    Creative<br>
-                    <span class="text-gradient">Developer.</span>
-                </h1>
-                <p class="hero-desc">
+    <section id="hero" class="hero">
+        <canvas id="hero-hill" aria-hidden="true"></canvas>
+        <div class="container hero-content">
+            <p class="hero-greeting">Hi, I'm Hyeonseo Lee</p>
+            <h1 class="hero-name">Creative Developer.</h1>
+            <p class="hero-desc">
                     복잡한 비즈니스 로직을 단순하게, 불편한 UI/UX를 직관적으로.<br>
                     웹 에이전시에서의 실무 경험을 바탕으로, 실제 사용자의 문제를 해결하는 웹 애플리케이션을 구현합니다.
                 </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary btn-lg">View Works</a>
-                </div>
-            </div>
-
-            <div class="hero-socials-modern">
-                <p class="social-label">Follow Me</p>
-                <div class="social-line"></div>
-                <a href="https://github.com/lhs-devloper" target="_blank" aria-label="GitHub" class="github-link">
-                    <i class="fa-brands fa-github"></i>
-                    <video class="github-hover-video" src="./github.mp4" autoplay loop muted playsinline></video>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">View Works</a>
+                <a href="https://github.com/lhs-devloper" target="_blank" rel="noopener" class="btn btn-outline github-link">
+                    <span class="github-icon">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <video class="github-hover-video" src="./github.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+                    </span>
+                    GitHub
+                </a>
+                <a href="https://velog.io/@sdsd0114/posts" target="_blank" rel="noopener" class="btn btn-outline">
+                    <span class="velog-icon" aria-hidden="true">v</span>
+                    velog
                 </a>
             </div>
         </div>
-        <a href="#skills" class="scroll-indicator" aria-label="아래로 스크롤">
-            <span class="mouse">
-                <span class="wheel"></span>
-            </span>
-        </a>
+        <a href="https://www.youtube.com/watch?v=hCHL7sydzn0&amp;list=PLGf_tBShGSDNGHhFBT4pKFRMpiBrZJXCm" target="_blank" rel="noopener" class="hero-credit">양 아이디어 출처 (YouTube)</a>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="section modern-skills">
+    <section id="skills" class="skills">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Skills</h2>
-                <div class="title-line"></div>
-            </div>
-
+            <h2 class="section-title">Skills</h2>
             <div class="skills-list">
-                <div class="skill-row">
-                    <h3 class="skill-category">Backend & Logic</h3>
-                    <div class="skill-items">
-                        <div class="pill"><i class="fa-brands fa-php"></i> PHP</div>
-                        <div class="pill"><i class="fa-brands fa-node-js"></i> Node.js</div>
-                        <div class="pill"><i class="fa-brands fa-java"></i> Java SP</div>
-                    </div>
-                    <p class="skill-desc">영카트 기반 유지보수, 실시간 채팅 서비스 및 TensorFlow.js 등 고자원 연산 구현. Spring Boot REST API 서버
-                        구축.</p>
+                <div class="skill-group">
+                    <h3 class="skill-category">Backend &amp; Logic</h3>
+                    <dl class="skill-post">
+                        <div class="skill-item is-pair">
+                            <dt class="skill-sign"><span><i class="fa-brands fa-php" aria-hidden="true"></i>PHP</span></dt>
+                            <dt class="skill-sign"><span><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span></dt>
+                            <dd class="skill-desc">영카트 기반 유지보수, 실시간 채팅 서비스 및 TensorFlow.js 등 고자원 연산 구현.</dd>
+                        </div>
+                        <div class="skill-item">
+                            <dt class="skill-sign"><span><i class="ts-icon" aria-hidden="true">TS</i>TypeScript</span></dt>
+                            <dd class="skill-desc">TypeScript로 VSCode 확장 프로그램 개발·배포.</dd>
+                        </div>
+                        <div class="skill-item">
+                            <dt class="skill-sign"><span><i class="fa-brands fa-java" aria-hidden="true"></i>Java / Spring</span></dt>
+                            <dd class="skill-desc">Spring Boot REST API 서버 구축.</dd>
+                        </div>
+                    </dl>
                 </div>
-
-                <div class="skill-row">
-                    <h3 class="skill-category">Data & Tools</h3>
-                    <div class="skill-items">
-                        <div class="pill"><i class="fa-solid fa-database"></i> MariaDB</div>
-                        <div class="pill"><i class="fa-brands fa-git-alt"></i> Git</div>
-                        <div class="pill"><i class="fa-brands fa-unity"></i> Unity</div>
-                    </div>
-                    <p class="skill-desc">트랜잭션 기반 데이터 무결성 관리. 사내 NAS 서버 활용 Git 구축. Unity를 활용한 사내 AR 프로젝트 개발 참여.</p>
+                <div class="skill-group">
+                    <h3 class="skill-category">Data &amp; Tools</h3>
+                    <dl class="skill-post">
+                        <div class="skill-item">
+                            <dt class="skill-sign"><span><i class="fa-solid fa-database" aria-hidden="true"></i>MariaDB</span></dt>
+                            <dd class="skill-desc">트랜잭션 기반 데이터 무결성 관리.</dd>
+                        </div>
+                        <div class="skill-item">
+                            <dt class="skill-sign"><span><i class="fa-brands fa-git-alt" aria-hidden="true"></i>Git</span></dt>
+                            <dd class="skill-desc">사내 NAS 서버 활용 Git 구축.</dd>
+                        </div>
+                        <div class="skill-item">
+                            <dt class="skill-sign"><span><i class="fa-brands fa-unity" aria-hidden="true"></i>Unity</span></dt>
+                            <dd class="skill-desc">Unity를 활용한 사내 AR 프로젝트 개발 참여.</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="section section-alt modern-projects">
+    <section id="projects" class="projects">
         <div class="container">
-            <div class="section-header text-center">
-                <h2 class="section-title">스터디 & 프로젝트 보기</h2>
-                <p class="section-subtitle">카드를 드래그해 넘기고, 마음에 드는 카드를 클릭하면 크게 펼쳐집니다.</p>
-            </div>
+            <h2 class="section-title">스터디 &amp; 프로젝트 보기</h2>
+            <p class="section-subtitle">카드를 드래그해 넘기고, 마음에 드는 카드를 클릭하면 크게 펼쳐집니다.</p>
         </div>
         <div class="projects-stage">
             <canvas id="projects-canvas"></canvas>
@@ -117,28 +118,36 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section modern-contact">
+    <section id="contact" class="contact">
         <div class="container">
             <div class="contact-cta">
-                <p class="contact-sup">Contact</p>
-                <h2 class="huge-text">Let's Work Together.</h2>
-                <p class="contact-desc">흥미로운 협업 제안이나, 개발의 즐거움을 나누며 함께 의미 있는 프로젝트를 만들어갈 분들의 연락을 언제나 환영합니다. 편하게 메일로 문의해 주세요.</p>
-                <a href="mailto:sdsd0114@naver.com" class="btn btn-primary btn-cta">
-                    이메일로 문의하기 <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <div>
+                    <h2 class="contact-title">Let's Work Together.</h2>
+                    <p class="contact-desc">흥미로운 협업 제안이나, 개발의 즐거움을 나누며 함께 의미 있는 프로젝트를 만들어갈 분들의 연락을 언제나 환영합니다. 편하게 메일로 문의해 주세요.</p>
+                    <a href="mailto:sdsd0114@naver.com" class="btn">이메일로 문의하기</a>
+                </div>
+                <!-- 편지가 반쯤 나온 메일 봉투 -->
+                <svg class="contact-mail" viewBox="0 0 340 300" aria-hidden="true">
+                    <path class="mail-back" d="M20 130 L170 24 L320 130 V270 a18 18 0 0 1 -18 18 H38 a18 18 0 0 1 -18 -18 Z" />
+                    <g class="mail-letter">
+                        <rect class="mail-paper" x="58" y="42" width="224" height="200" rx="12" />
+                        <path class="mail-lines" d="M86 78 H178 M86 106 H254 M86 134 H254" />
+                    </g>
+                    <path class="mail-front" d="M20 130 L170 226 L320 130 V270 a18 18 0 0 1 -18 18 H38 a18 18 0 0 1 -18 -18 Z" />
+                    <path class="mail-fold" d="M28 281 L138 206 M312 281 L202 206" />
+                </svg>
             </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; <span data-year>2026</span> Portfolio. All rights reserved.</p>
+            </footer>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Portfolio. All rights reserved.</p>
-        </div>
-    </footer>
-
     <script src="./js/projects.js" type="module"></script>
     <script src="./js/theme.js"></script>
+    <script src="./js/hero-hill.js"></script>
     <script src="./js/nav.js"></script>
 </body>
 

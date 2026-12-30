@@ -1,0 +1,593 @@
+/*
+ * 메인 페이지(index.html) 전용 스타일 — 언덕 위의 양
+ * sound.html은 style.css를 쓰므로 여기서 바꿔도 영향을 받지 않는다.
+ */
+
+/* ===== 색 (라이트: 낮의 언덕 / 다크: 달밤의 언덕) ===== */
+:root {
+    color-scheme: light;
+    --font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-title: "Jua", "Noto Sans KR", sans-serif;
+
+    --page: #ffffff;
+    --ink: #10301a;
+    --sky-top: #9fdcff;
+    --sky-low: #eaf8ff;
+    --hill-far: #cbed7c;
+    --hill-mid: #a6ed7c;
+    --hill-near: #45cf18;
+    --orb: #ffd23f;
+    --wood: #e3a765;
+    --wood-edge: #a86a2f;
+    --wood-post: #8a5424;
+    --wood-text: #3a1d08;
+    --stage: #dff3ff;
+    --button: #10301a;
+    --button-text: #ffffff;
+    --contact: #ffd23f;
+    --mail-back: #10301a;
+    --mail-front: #45cf18;
+
+    /* 캐러셀 카드(js/letters.js)가 읽는 색 */
+    --bg-card: #ffffff;
+    --border: #bfd9e6;
+    --text-primary: #10301a;
+    --text-secondary: #35513d;
+    --text-muted: #56705d;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #111c3a;
+    --ink: #eef6ff;
+    --sky-top: #0d1735;
+    --sky-low: #3a5090;
+    --hill-far: #48698a;
+    --hill-mid: #3b7a66;
+    --hill-near: #1d4f3f;
+    --orb: #fff1c2;
+    --wood: #8f5c30;
+    --wood-edge: #5f3a1b;
+    --wood-post: #4b2d14;
+    --wood-text: #fff3df;
+    --stage: #111c3a;
+    --button: #ffe08a;
+    --button-text: #14243f;
+    --contact: #1d4f3f;
+    --mail-back: #b98a2c;
+    --mail-front: #ffe08a;
+
+    --bg-card: #1f2e5c;
+    --border: #3f5290;
+    --text-primary: #eef6ff;
+    --text-secondary: #ccd8ee;
+    --text-muted: #a3b4d6;
+}
+
+/* ===== 기본 ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.65 var(--font-body);
+    overflow-x: clip;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 max(5vw, 16px);
+}
+
+.section-title {
+    font-size: clamp(34px, 4.5vw, 52px);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: 99px;
+    background: var(--button);
+    color: var(--button-text);
+    font-weight: 700;
+}
+
+.btn-outline {
+    background: none;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* ===== 내비게이션 — 하늘 맨 위 색과 이어져 첫 화면에서는 경계가 없다 ===== */
+.navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    background: var(--sky-top);
+}
+
+.nav-container {
+    max-width: 1240px;
+    height: 64px;
+    margin: 0 auto;
+    padding: 0 max(5vw, 16px);
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3vw, 32px);
+}
+
+.nav-logo {
+    margin-right: auto;
+    font: 400 26px/44px var(--font-title);
+    white-space: nowrap;
+}
+
+.logo-sub {
+    margin-left: 4px;
+    font: 500 14px var(--font-body);
+}
+
+.nav-menu {
+    display: flex;
+    gap: clamp(12px, 3vw, 32px);
+}
+
+.nav-link {
+    display: block;
+    line-height: 44px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .fa-moon,
+[data-theme="light"] .fa-sun {
+    display: none;
+}
+
+/* ===== Hero ===== */
+.hero {
+    position: relative;
+    height: max(640px, min(100svh, 860px));
+    padding-top: 64px;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-top) 64px, var(--sky-low) 75%);
+}
+
+#hero-hill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.hero-content {
+    position: relative;
+    padding-top: clamp(16px, 4vh, 44px);
+}
+
+.hero-greeting {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.hero-name {
+    margin: 4px 0 12px;
+    font-size: clamp(44px, 7vw, 84px);
+}
+
+.hero-desc {
+    max-width: 560px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* 마우스를 올리면 아이콘 자리에서 윙크 영상이 커진다 */
+.github-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    font-size: 22px;
+}
+
+.github-hover-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.github-link:hover .github-hover-video,
+.github-link:focus-visible .github-hover-video {
+    opacity: 1;
+    transform: scale(1.8);
+}
+
+/* 양 아이디어 출처 — 맨 앞 언덕 오른쪽 아래 */
+/* Font Awesome에 velog 아이콘이 없어 글자로 대신한다 */
+.velog-icon {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--sky-low);
+    font: 400 18px/1 var(--font-title);
+}
+
+.hero-credit {
+    position: absolute;
+    right: max(5vw, 16px, calc((100vw - 1240px) / 2 + 5vw));
+    bottom: 0;
+    font-size: 14px;
+    line-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ===== Skills — 언덕의 초록 위에 분류마다 나무 이정표를 하나씩 세운다 ===== */
+.skills {
+    padding-top: 24px;
+    /* 기둥 밑 풀 둔덕이 섹션 아래 경계에서 잘리게 한다 */
+    overflow: hidden;
+    background: var(--hill-near);
+}
+
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 56px;
+    margin-top: 28px;
+}
+
+/* 판 수가 달라도 두 기둥이 같은 높이의 땅에 닿는다 */
+.skill-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-category {
+    margin-bottom: 16px;
+    font-size: clamp(24px, 2.4vw, 30px);
+}
+
+.skill-post {
+    --sign-width: 272px;
+    --post-left: 104px;
+    --post-width: 20px;
+    position: relative;
+    flex: 1;
+    padding: 14px 0 72px;
+}
+
+/* 기둥 */
+.skill-post::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--post-left);
+    width: var(--post-width);
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(90deg, var(--wood-post) 65%, var(--wood-edge) 65%);
+}
+
+/* 풀 둔덕 */
+.skill-post::after {
+    content: "";
+    position: absolute;
+    bottom: -26px;
+    left: calc(var(--post-left) + var(--post-width) / 2 - 62px);
+    width: 124px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--hill-mid);
+}
+
+/* 판(기술)은 왼쪽, 설명은 오른쪽 */
+.skill-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--sign-width) minmax(0, 1fr);
+    gap: 14px 24px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+/* 잘린 모양(clip-path) 바깥에 그림자를 주려고 두 겹으로 나눈다 */
+.skill-sign {
+    grid-column: 1;
+    filter: drop-shadow(0 4px 0 var(--wood-edge));
+}
+
+.skill-sign span {
+    --tip: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 30px 0 16px;
+    background: var(--wood);
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+    color: var(--wood-text);
+    font: 400 29px/58px var(--font-title);
+    white-space: nowrap;
+}
+
+/* 아이콘 폭을 맞춰 기술 이름이 같은 자리에서 시작한다 */
+.skill-sign i {
+    flex: none;
+    width: 1.2em;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* Font Awesome에 TypeScript 아이콘이 없어 글자로 만든다 */
+.skill-sign .ts-icon {
+    width: 1.8em;
+    border-radius: 0.2em;
+    background: var(--wood-text);
+    color: var(--wood);
+    font: 700 0.6em/1.8em var(--font-body);
+}
+
+.skill-desc {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* 판 두 개가 설명 하나를 함께 쓴다 */
+.is-pair .skill-desc {
+    grid-row: 1 / span 2;
+}
+
+/* ===== Projects — 레터 카드 캐러셀 ===== */
+.projects {
+    padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 5vw, 64px);
+    background: var(--stage);
+}
+
+.section-subtitle {
+    margin-top: 12px;
+}
+
+.projects-stage {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin: 24px auto 0;
+    /* 세로형 레터 카드가 들어가도록 가로보다 낮은 비율 */
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.projects-stage:active {
+    cursor: grabbing;
+}
+
+/* 카드 위에서는 클릭 가능함을 알린다 */
+.projects-stage.is-hot,
+.projects-stage.is-hot:active {
+    cursor: pointer;
+}
+
+#projects-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 카드가 펼쳐지며 넘어갈 때의 표지 제목도 카드와 같은 글꼴로 */
+.page-cover .page-cover-title {
+    font-family: var(--font-title);
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* ===== Contact ===== */
+.contact {
+    padding: clamp(56px, 8vw, 110px) 0 28px;
+    background: var(--contact);
+}
+
+.contact-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 24px;
+}
+
+.contact-title {
+    font-size: clamp(40px, 6vw, 72px);
+}
+
+.contact-desc {
+    max-width: 600px;
+    margin: 14px 0 18px;
+}
+
+/* 메일 봉투 그림 */
+.contact-mail {
+    width: min(100%, 340px);
+    justify-self: end;
+}
+
+.mail-back {
+    fill: var(--mail-back);
+}
+
+.mail-paper {
+    fill: #ffffff;
+}
+
+.mail-front {
+    fill: var(--mail-front);
+}
+
+.mail-lines,
+.mail-fold {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.mail-lines {
+    stroke: #7fc4ea;
+    stroke-width: 10;
+}
+
+.mail-fold {
+    stroke: var(--mail-back);
+    stroke-width: 6;
+}
+
+.footer {
+    margin-top: 48px;
+    font-size: 14px;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 1000px) {
+    .skills-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 56px;
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-stage {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+@media (max-width: 640px) {
+    /* 버튼이 두 줄이 되어도 양이 버튼 뒤로 지나가지 않을 높이 */
+    .hero {
+        height: max(720px, min(100svh, 860px));
+    }
+
+    .skill-post {
+        --sign-width: 164px;
+        --post-left: 70px;
+        --post-width: 16px;
+    }
+
+    .skill-item {
+        column-gap: 12px;
+    }
+
+    .skill-sign span {
+        --tip: 16px;
+        gap: 7px;
+        padding: 0 16px 0 9px;
+        font-size: 18px;
+        line-height: 50px;
+    }
+
+    .skill-desc {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    /* 메뉴 세 개는 바로 보이게 두고, Home은 로고가 대신한다 */
+    .nav-home,
+    .logo-sub {
+        display: none;
+    }
+
+    .contact-cta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-mail {
+        width: 190px;
+    }
+}
+
+@media (min-width: 769px) {
+    /* 무대 양끝에서 카드가 뚝 잘리지 않고 옅어지게 */
+    .projects-stage {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .github-hover-video {
+        transition: none;
+    }
+}

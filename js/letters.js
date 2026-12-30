@@ -39,7 +39,9 @@ const MIN_BODY = 11;
 const MIN_TAG = 9;
 const MIN_FOOT = 10;
 
-const FAMILY = 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const FAMILY = '"Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+/* 제목 글꼴. 굵기가 400 하나뿐이다 */
+const TITLE_FAMILY = '"Jua", "Noto Sans KR", sans-serif';
 
 /*
  * 프로젝트마다 하나씩 고정으로 배정되는 강조색.
@@ -47,27 +49,27 @@ const FAMILY = 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Robot
  * 종이(--bg-card) 위에서 읽혀야 하므로 테마별로 밝기를 달리 잡았다.
  */
 const THEME_ACCENTS = {
-    /* 어두운 종이 위 — 밝고 채도 있는 색으로 서로 확실히 갈라지게 */
+    /* 밤하늘색 종이 위 — 밝은 색 */
     dark: [
-        '#a78bfa',  // 바이올렛
-        '#38bdf8',  // 스카이블루
-        '#34d399',  // 에메랄드
-        '#fbbf24',  // 앰버
-        '#fb7185',  // 로즈
-        '#22d3ee',  // 시안
-        '#a3e635',  // 라임
-        '#f472b6',  // 핑크
+        '#a6ed7c',  // 언덕 연두
+        '#7fd4ff',  // 하늘
+        '#ffd23f',  // 달빛 노랑
+        '#ffab8f',  // 살구
+        '#7ce0c3',  // 민트
+        '#c9b8ff',  // 라벤더
+        '#ff9ec4',  // 꽃분홍
+        '#d6e37a',  // 풀빛
     ],
-    /* 흰 종이 위 — 좀 더 가라앉은 색 */
+    /* 흰 종이 위 — 글자로도 읽히도록 진한 색 */
     light: [
-        '#2a91a8',  // 틸
-        '#4acee5',  // 시안
-        '#99d050',  // 라이트그린
-        '#e0af27',  // 앰버
-        '#c850c0',  // 마젠타
-        '#1a73e8',  // 블루
-        '#bf342d',  // 레드
-        '#605ac7',  // 인디고
+        '#227a08',  // 언덕 초록
+        '#0e6ba3',  // 하늘
+        '#946000',  // 햇빛 노랑
+        '#b8431f',  // 살구
+        '#0b7560',  // 민트
+        '#6448b8',  // 라벤더
+        '#b02f68',  // 꽃분홍
+        '#5d6b00',  // 풀빛
     ],
 };
 
@@ -174,6 +176,11 @@ export class LetterWheel {
         this.stageWidth = 0;
         this.stageHeight = 0;
         this.setTheme(document.documentElement.getAttribute('data-theme'));
+    }
+
+    /* 웹폰트가 늦게 도착하면 대체 글꼴로 구워둔 앞면을 버린다 */
+    resetFaces() {
+        this.faces = null;
     }
 
     setTheme(theme) {
@@ -526,7 +533,7 @@ export class LetterWheel {
         ctx.textBaseline = 'top';
         ctx.fillStyle = this.ui.muted;
         ctx.textAlign = 'left';
-        ctx.fillText('LHS © 2026', pad, cursor);
+        ctx.fillText(`LHS © ${new Date().getFullYear()}`, pad, cursor);
         ctx.textAlign = 'right';
         ctx.fillStyle = accent;
         ctx.fillText(`No. ${String(i + 1).padStart(2, '0')}`, w - pad, cursor);
@@ -542,7 +549,7 @@ export class LetterWheel {
 
         const titleSize = Math.max(MIN_TITLE, w * FONT_TITLE);
         ctx.textAlign = 'left';
-        ctx.font = `800 ${titleSize}px ${FAMILY}`;
+        ctx.font = `400 ${titleSize}px ${TITLE_FAMILY}`;
         ctx.fillStyle = this.ui.title;
         for (const line of wrapText(ctx, project.title, inner, 2)) {
             ctx.fillText(line, pad, cursor);
@@ -660,7 +667,7 @@ export class LetterWheel {
         ctx.textBaseline = 'top';
         ctx.fillStyle = this.ui.muted;
         ctx.textAlign = 'left';
-        ctx.fillText('LHS © 2026', x + pad, cursor);
+        ctx.fillText(`LHS © ${new Date().getFullYear()}`, x + pad, cursor);
         ctx.textAlign = 'right';
         ctx.fillStyle = accent;
         ctx.fillText(`No. ${String(i + 1).padStart(2, '0')}`, x + b.w - pad, cursor);
@@ -678,7 +685,7 @@ export class LetterWheel {
         /* 제목 */
         const titleSize = Math.max(MIN_TITLE, b.w * FONT_TITLE);
         ctx.textAlign = 'left';
-        ctx.font = `800 ${titleSize}px ${FAMILY}`;
+        ctx.font = `400 ${titleSize}px ${TITLE_FAMILY}`;
         ctx.fillStyle = this.ui.title;
         for (const line of wrapText(ctx, project.title, inner, 2)) {
             ctx.fillText(line, x + pad, cursor);

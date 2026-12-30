@@ -1,9 +1,15 @@
 (() => {
+    // 저작권 연도를 현재 연도로 표시
+    document.querySelectorAll("[data-year]").forEach(el => {
+        el.textContent = new Date().getFullYear();
+    });
+
     // Mobile menu toggle
     const toggle = document.querySelector('.nav-toggle');
     const menu = document.querySelector('.nav-menu');
 
-    toggle.addEventListener('click', () => {
+    // 메인 페이지는 메뉴를 접지 않아 토글 버튼이 없다
+    toggle?.addEventListener('click', () => {
         menu.classList.toggle('open');
     });
 
