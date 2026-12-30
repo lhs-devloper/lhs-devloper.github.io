@@ -1,0 +1,363 @@
+/*
+ * 사운드 페이지(sound.html) 전용 스타일.
+ * 색, 글꼴, 상단 메뉴는 home.css를 함께 쓰고 여기서는 재생기만 꾸민다.
+ */
+
+:root {
+    /* 파형(js/SoundWave/soundwave.js)이 막대 색으로 읽는다. accent가 아래, hover가 위 */
+    --accent: #227a08;
+    --accent-hover: #45cf18;
+    --track-active: #cbed7c;
+}
+
+:root[data-theme="dark"] {
+    --accent: #a6ed7c;
+    --accent-hover: #ffe08a;
+    --track-active: #2f6b59;
+}
+
+/* ===== 배경 — 하늘과 언덕(js/hero-hill.js) 위에 재생기가 놓인다 ===== */
+.sound-page {
+    position: relative;
+    min-height: 100svh;
+    /* 아래 여백은 양이 재생기에 가리지 않고 걷는 자리 */
+    padding: 64px 0 340px;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-top) 64px, var(--sky-low) 60%);
+}
+
+#hero-hill {
+    position: absolute;
+    inset: 0;
+}
+
+.sound-intro,
+.player-card {
+    position: relative;
+}
+
+.sound-intro {
+    padding-top: clamp(16px, 4vh, 36px);
+}
+
+.sound-eyebrow {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sound-heading {
+    margin: 4px 0 12px;
+    font-size: clamp(40px, 5.5vw, 68px);
+}
+
+.sound-desc {
+    max-width: 560px;
+}
+
+/* ===== 재생기 — 왼쪽은 파형과 조작, 오른쪽은 재생 목록 ===== */
+.player-card {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 18px clamp(24px, 3vw, 44px);
+    width: min(1240px - 10vw, 90vw);
+    margin: 28px auto 0;
+    padding: clamp(18px, 2.4vw, 32px);
+    border-radius: 20px;
+    background: var(--bg-card);
+}
+
+.player-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.player-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.player-count,
+.sound-footer {
+    font-variant-numeric: tabular-nums;
+}
+
+.track-title {
+    font-size: clamp(30px, 3vw, 40px);
+}
+
+.track-sub {
+    color: var(--text-secondary);
+}
+
+/* ----- 파형 ----- */
+.visualizer {
+    position: relative;
+    height: 180px;
+    border-radius: 14px;
+    background: var(--stage);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.visualizer .wave {
+    display: block;
+}
+
+.visualizer-hint,
+.visualizer-loading {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    background: color-mix(in srgb, var(--stage) 80%, transparent);
+    color: var(--ink);
+    font: 700 15px var(--font-body);
+}
+
+.visualizer-hint {
+    cursor: pointer;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.visualizer-hint:focus-visible {
+    outline-offset: -6px;
+    border-radius: 14px;
+}
+
+.visualizer-hint .material-symbols-outlined {
+    font-size: 52px;
+    color: var(--accent);
+}
+
+.visualizer-hint.hidden {
+    opacity: 0;
+    /* 보이지 않는 동안 키보드 초점도 받지 않는다 */
+    visibility: hidden;
+}
+
+.visualizer-loading {
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.visualizer-loading.active {
+    opacity: 1;
+}
+
+.spinner {
+    width: 34px;
+    height: 34px;
+    border: 4px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ----- 조작 버튼 — 메인의 채운 버튼과 테두리 버튼을 동그랗게 ----- */
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.ctrl-btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    box-shadow: inset 0 0 0 2px currentColor;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.ctrl-btn:hover {
+    transform: translateY(-2px);
+}
+
+.ctrl-btn:active {
+    transform: scale(0.94);
+}
+
+.ctrl-btn .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.ctrl-play {
+    width: 72px;
+    height: 72px;
+    background: var(--button);
+    box-shadow: none;
+    color: var(--button-text);
+}
+
+.ctrl-play:focus-visible {
+    outline-color: var(--ink);
+}
+
+.ctrl-play .material-symbols-outlined {
+    font-size: 40px;
+}
+
+.ctrl-play.is-playing {
+    animation: play-ring 2s ease-in-out infinite;
+}
+
+@keyframes play-ring {
+    50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-hover) 45%, transparent); }
+}
+
+/* ----- 볼륨 ----- */
+.player-volume {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-volume input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* ----- 재생 목록 ----- */
+.playlist {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.playlist-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.playlist-item:hover {
+    background: var(--stage);
+}
+
+.playlist-item.active {
+    background: var(--track-active);
+}
+
+.playlist-num {
+    width: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.playlist-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.playlist-title {
+    font: 400 22px/1.3 var(--font-title);
+}
+
+.playlist-mood {
+    font-size: 14px;
+}
+
+.playlist-icon {
+    opacity: 0;
+}
+
+.playlist-item.active .playlist-icon {
+    opacity: 1;
+}
+
+/* ===== 시계 — 맨 앞 언덕 위 ===== */
+.sound-footer {
+    position: absolute;
+    left: max(5vw, 16px, calc((100vw - 1240px) / 2 + 5vw));
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.sound-footer .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 860px) {
+    .player-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .playlist {
+        grid-column: 1;
+        grid-row: auto;
+        padding-top: 14px;
+        border-top: 2px solid var(--border);
+    }
+}
+
+@media (max-width: 640px) {
+    .player-card {
+        width: calc(100% - 2 * max(5vw, 16px));
+        margin-top: 22px;
+    }
+
+    .visualizer {
+        height: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .player-dot,
+    .ctrl-play.is-playing {
+        animation: none;
+    }
+
+    .ctrl-btn {
+        transition: none;
+    }
+}

@@ -154,7 +154,7 @@ class Soundwave {
             const value = this.dataArray[i * step] || 0;
             const barHeight = Math.max((value / 255) * (h * 0.9), 3);
             const y = mid - barHeight / 2;
-            const r = Math.min(barWidth / 2, 4);
+            const r = Math.min(barWidth / 2, barHeight / 2, 4);
             this.roundRect(x, y, barWidth, barHeight, r);
             x += barWidth + gap;
         }

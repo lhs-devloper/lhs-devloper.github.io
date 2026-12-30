@@ -7,11 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive Sound | LHS</title>
     <link rel="shortcut icon" href="#">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="./css/page-transition.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/sound.css">
     <script src="./js/page-enter.js"></script>
 </head>
 
@@ -22,13 +26,8 @@
             <a href="index.html" class="nav-logo">
                 LHS <span class="logo-sub">&copy; <span data-year>2026</span></span>
             </a>
-            <button class="nav-toggle" aria-label="메뉴 열기">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
             <ul class="nav-menu">
-                <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                <li class="nav-home"><a href="index.html#hero" class="nav-link">Home</a></li>
                 <li><a href="index.html#skills" class="nav-link">Skills</a></li>
                 <li><a href="index.html#projects" class="nav-link">Projects</a></li>
                 <li><a href="sound.html" class="nav-link active">Sound</a></li>
@@ -42,7 +41,8 @@
 
     <!-- Interactive Sound Player -->
     <main class="sound-page">
-        <div class="sound-intro">
+        <canvas id="hero-hill" aria-hidden="true"></canvas>
+        <div class="container sound-intro">
             <p class="sound-eyebrow">Interactive Sound</p>
             <h1 class="sound-heading">Feel the frequency</h1>
             <p class="sound-desc">Web Audio API로 만든 실시간 오디오 비주얼라이저. 트랙을 재생하고 소리가 그려지는 파형을 감상해보세요.</p>
@@ -96,11 +96,13 @@
             <span class="material-symbols-outlined">schedule</span>
             <span id="clock"></span>
         </footer>
+        <a href="https://www.youtube.com/watch?v=hCHL7sydzn0&amp;list=PLGf_tBShGSDNGHhFBT4pKFRMpiBrZJXCm" target="_blank" rel="noopener" class="hero-credit">양 아이디어 출처 (YouTube)</a>
     </main>
 
     <script src="./js/SoundWave/soundwave.js" type="module"></script>
     <script src="./js/clock.js"></script>
     <script src="./js/theme.js"></script>
+    <script src="./js/hero-hill.js"></script>
     <script src="./js/nav.js"></script>
 </body>
 
